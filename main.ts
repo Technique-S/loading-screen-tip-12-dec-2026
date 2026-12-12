@@ -2,7 +2,7 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { TIP } from "./tip.ts";
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const text = TIP.trim();
+const text = TIP.trim().replace(/[ \t]+/g, " ").trim();
 
 const wordCount = text.split(/\s+/).length;
 if (!text || text.length > 160 || wordCount > 25) {
@@ -11,6 +11,10 @@ if (!text || text.length > 160 || wordCount > 25) {
 }
 if (!/[.!?]$/.test(text)) {
   console.error("tip must be one sentence with terminal punctuation");
+  process.exit(1);
+}
+if (/[\u0000-\u001f\u007f]/.test(text)) {
+  console.error("tip must not contain control characters");
   process.exit(1);
 }
 
