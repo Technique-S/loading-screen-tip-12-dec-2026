@@ -25,4 +25,4 @@ if (back !== text) {
   console.error("read-back mismatch");
   process.exit(1);
 }
-console.log(text);
+console.log(text + " (" + text.length + " chars, " + wordCount + " words)");
